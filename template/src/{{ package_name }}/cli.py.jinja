@@ -1,0 +1,78 @@
+"""Command-line interface for {{ project_name }}."""
+
+import sys
+from pathlib import Path
+
+import click
+import structlog
+import yaml
+
+from . import __version__
+
+logger = structlog.get_logger()
+
+
+@click.group()
+@click.version_option(version=__version__)
+@click.option(
+    "--config",
+    "-c",
+    type=click.Path(exists=True, path_type=Path),
+    help="Path to configuration file",
+)
+@click.pass_context
+def cli(ctx: click.Context, config: Path | None) -> None:
+    """{{ project_name }} — {{ description }}"""
+    ctx.ensure_object(dict)
+    ctx.obj["config"] = load_config(config) if config else {}
+    structlog.configure(
+        wrapper_class=structlog.make_filtering_bound_logger(
+            logging_level=ctx.obj["config"].get("log_level", "INFO")
+        )
+    )
+
+
+def load_config(config_path: Path) -> dict:
+    """Load configuration from YAML file."""
+    with open(config_path) as f:
+        return yaml.safe_load(f) or {}
+
+
+@cli.command()
+@click.argument("input_file", type=click.Path(exists=True, path_type=Path))
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(path_type=Path),
+    help="Output file path",
+)
+@click.pass_context
+def process(ctx: click.Context, input_file: Path, output: Path | None) -> None:
+    """Process INPUT_FILE and write results to OUTPUT."""
+    logger.info("processing_started", input=str(input_file))
+    
+    # TODO: Implement your pipeline logic here
+    result = {"status": "placeholder", "input": str(input_file)}
+    
+    if output:
+        with open(output, "w") as f:
+            yaml.dump(result, f)
+        logger.info("output_written", output=str(output))
+    else:
+        click.echo(yaml.dump(result, default_flow_style=False))
+    
+    logger.info("processing_complete")
+
+
+def main() -> int:
+    """Entry point for the CLI."""
+    try:
+        cli()
+        return 0
+    except Exception as e:
+        logger.error("fatal_error", error=str(e))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

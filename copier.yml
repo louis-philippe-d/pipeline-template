@@ -1,0 +1,57 @@
+# Copier configuration for Python pipeline template
+# See https://copier.readthedocs.io/
+
+project_name:
+  type: str
+  help: "What is your project name? (e.g., 'My Data Pipeline')"
+  default: "my-pipeline"
+
+description:
+  type: str
+  help: "Short description of your project"
+  default: "A production-grade Python pipeline"
+
+package_name:
+  type: str
+  help: "What is the Python package name? (lowercase, underscores, e.g., 'my_pipeline')"
+  default: "my_pipeline"
+
+author_name:
+  type: str
+  help: "Your name"
+  default: "Louis-Philippe Dubrule"
+
+author_email:
+  type: str
+  help: "Your email"
+  default: "louis-philippe@dubrule.ca"
+
+python_version:
+  type: str
+  help: "Minimum Python version"
+  default: "3.10"
+  choices:
+    - "3.10"
+    - "3.11"
+    - "3.12"
+
+license:
+  type: str
+  help: "License type"
+  default: "MIT"
+  choices:
+    - "MIT"
+    - "Apache-2.0"
+    - "GPL-3.0"
+    - "Proprietary"
+
+# Template settings
+_templates_suffix: .jinja
+_envops:
+  block_start_string: "{%"
+  block_end_string: "%}"
+  comment_start_string: "{#"
+  comment_end_string: "#}"
+  variable_start_string: "{{"
+  variable_end_string: "}}"
+  keep_trailing_newline: true

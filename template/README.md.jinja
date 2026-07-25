@@ -1,0 +1,64 @@
+# {{ project_name }}
+
+{{ description }}
+
+## Setup
+
+```bash
+# Install with uv (recommended)
+uv sync --extra dev
+
+# Or with pip
+pip install -e ".[dev]"
+```
+
+## Usage
+
+```bash
+# Run the CLI
+{{ package_name }} --help
+
+# Process a file
+{{ package_name }} process input.txt -o output.yaml
+```
+
+## Development
+
+```bash
+# Run tests
+make test
+
+# Run linting
+make lint
+
+# Run type checking
+make typecheck
+
+# Run all checks
+make check
+```
+
+## Pipeline Orchestration
+
+This project uses the 5-role pipeline for structured development:
+
+1. **Planner** (GLM-5.2) — Creates implementation plan
+2. **Executor** (MiniMax M3) — Implements tasks
+3. **Reviewer** (GLM-5.2) — Reviews code
+4. **Reworker** (MiniMax M3) — Fixes issues
+5. **Finisher** (GLM-5.2) — Merges to main
+
+To start a new feature:
+
+```bash
+# Create feature branch
+git checkout -b pipeline/my-feature
+
+# The planner will create docs/YYYY-MM-DD-PLAN-my-feature.md
+```
+
+See `docs/README.md` for details.
+
+## License
+
+{{ license }}

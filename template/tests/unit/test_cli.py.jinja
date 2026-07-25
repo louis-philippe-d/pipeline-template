@@ -1,0 +1,43 @@
+"""Unit tests for CLI module."""
+
+import pytest
+from click.testing import CliRunner
+
+from {{ package_name }}.cli import cli, main
+
+
+class TestCLI:
+    """Test CLI commands."""
+
+    def test_version(self):
+        """Test --version flag."""
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--version"])
+        assert result.exit_code == 0
+        assert "0.1.0" in result.output
+
+    def test_help(self):
+        """Test --help flag."""
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0
+        assert "{{ project_name }}" in result.output
+
+    def test_process_placeholder(self, tmp_path):
+        """Test process command with placeholder logic."""
+        input_file = tmp_path / "input.txt"
+        input_file.write_text("test data")
+        
+        runner = CliRunner()
+        result = runner.invoke(cli, ["process", str(input_file)])
+        assert result.exit_code == 0
+        assert "placeholder" in result.output
+
+
+class TestMain:
+    """Test main entry point."""
+
+    def test_main_returns_zero_on_success(self, monkeypatch):
+        """Test main() returns 0 when CLI succeeds."""
+        monkeypatch.setattr("sys.argv", ["{{ package_name }}", "--help"])
+        assert main() == 0

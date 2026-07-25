@@ -3,7 +3,7 @@
 ## Goal
 Create a Copier template that scaffolds production-grade Python pipeline projects with TDD, linting, type checking, and CLI entry points pre-configured.
 
-## Task 1: Install Copier and create template structure
+## [x] Task 1: Install Copier and create template structure
 
 ### Dependencies
 - Depends on: none
