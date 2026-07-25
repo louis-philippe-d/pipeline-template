@@ -1,0 +1,55 @@
+# Pipeline Orchestration
+
+This project uses the 5-role pipeline for structured development.
+
+## The Five Roles
+
+| Role | Model | Purpose |
+|------|-------|---------|
+| **Planner** | GLM-5.2 | Creates implementation plan |
+| **Executor** | MiniMax M3 | Implements tasks |
+| **Reviewer** | GLM-5.2 | Reviews code |
+| **Reworker** | MiniMax M3 | Fixes issues |
+| **Finisher** | GLM-5.2 | Merges to main |
+
+## Starting a New Feature
+
+1. Create a feature branch:
+   ```bash
+   git checkout -b pipeline/my-feature
+   ```
+
+2. The Planner creates `docs/YYYY-MM-DD-PLAN-my-feature.md` and commits it as `plan: my-feature`.
+
+3. The Executor implements tasks sequentially, committing each as `task-N: <title>`.
+
+4. The Reviewer reviews each task, committing `review-task-N: PASS` or `review-task-N: FAIL`.
+
+5. If FAIL, the Reworker fixes issues and commits `fix-task-N: <description>`.
+
+6. When all tasks pass, the Finisher merges to main.
+
+## State Machine
+
+Pipeline state is determined by HEAD commit subject:
+
+```
+plan: <feature>           → Executor runs
+task-N: <title>           → Reviewer runs
+review-task-N: PASS       → Executor (next) or Finisher (if last)
+review-task-N: FAIL       → Reworker runs
+fix-task-N: <desc>        → Reviewer runs again
+```
+
+## Files
+
+- `docs/ACTIVE_PLAN` — One line: path to active plan
+- `docs/YYYY-MM-DD-PLAN-*.md` — Plan with task checkboxes
+- `docs/REVIEW.md` — Most recent review (overwritten each round)
+
+## Safety Rules
+
+- Clean worktree required before any role runs
+- Never use `git add .` — stage explicit paths only
+- Deviations stop the pipeline for human review
+- Final test suite must pass before merge

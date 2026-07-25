@@ -55,7 +55,7 @@ Create a Copier template that scaffolds production-grade Python pipeline project
 2. Generated project runs `make lint` successfully
 3. Generated project runs `make typecheck` successfully
 
-## Task 3: Add pipeline orchestration support
+## [x] Task 3: Add pipeline orchestration support
 
 ### Dependencies
 - Depends on: Task 2

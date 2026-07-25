@@ -1,0 +1,37 @@
+#!/bin/bash
+# Start a new pipeline feature branch
+# Usage: ./scripts/new-feature.sh <feature-name>
+
+set -euo pipefail
+
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <feature-name>"
+    echo "Example: $0 add-user-auth"
+    exit 1
+fi
+
+FEATURE_NAME="$1"
+BRANCH_NAME="pipeline/${FEATURE_NAME}"
+
+# Validate feature name (lowercase, kebab-case)
+if [[ ! "$FEATURE_NAME" =~ ^[a-z0-9-]+$ ]]; then
+    echo "Error: Feature name must be lowercase kebab-case (a-z, 0-9, hyphens only)"
+    exit 1
+fi
+
+# Check for clean worktree
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Error: Worktree is not clean. Commit or stash changes first."
+    git status --porcelain
+    exit 1
+fi
+
+# Create and switch to branch
+git checkout -b "$BRANCH_NAME"
+
+echo "Created branch: $BRANCH_NAME"
+echo ""
+echo "Next steps:"
+echo "1. Run the Planner to create docs/YYYY-MM-DD-PLAN-${FEATURE_NAME}.md"
+echo "2. The Planner will commit as 'plan: ${FEATURE_NAME}'"
+echo "3. Then run the Executor to implement tasks"
