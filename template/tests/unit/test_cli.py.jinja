@@ -27,7 +27,7 @@ class TestCLI:
         """Test process command with placeholder logic."""
         input_file = tmp_path / "input.txt"
         input_file.write_text("test data")
-        
+
         runner = CliRunner()
         result = runner.invoke(cli, ["process", str(input_file)])
         assert result.exit_code == 0
@@ -39,5 +39,7 @@ class TestMain:
 
     def test_main_returns_zero_on_success(self, monkeypatch):
         """Test main() returns 0 when CLI succeeds."""
-        monkeypatch.setattr("sys.argv", ["{{ package_name }}", "--help"])
-        assert main() == 0
+        monkeypatch.setattr("sys.argv", ["{{ package_name }}", "--version"])
+        with pytest.raises(SystemExit) as exc_info:
+            main()
+        assert exc_info.value.code == 0

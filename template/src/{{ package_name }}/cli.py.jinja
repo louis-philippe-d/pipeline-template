@@ -27,12 +27,12 @@ def cli(ctx: click.Context, config: Path | None) -> None:
     ctx.obj["config"] = load_config(config) if config else {}
     structlog.configure(
         wrapper_class=structlog.make_filtering_bound_logger(
-            logging_level=ctx.obj["config"].get("log_level", "INFO")
+            ctx.obj["config"].get("log_level", "INFO")
         )
     )
 
 
-def load_config(config_path: Path) -> dict:
+def load_config(config_path: Path) -> dict[str, str]:
     """Load configuration from YAML file."""
     with open(config_path) as f:
         return yaml.safe_load(f) or {}
@@ -50,17 +50,17 @@ def load_config(config_path: Path) -> dict:
 def process(ctx: click.Context, input_file: Path, output: Path | None) -> None:
     """Process INPUT_FILE and write results to OUTPUT."""
     logger.info("processing_started", input=str(input_file))
-    
+
     # TODO: Implement your pipeline logic here
     result = {"status": "placeholder", "input": str(input_file)}
-    
+
     if output:
         with open(output, "w") as f:
             yaml.dump(result, f)
         logger.info("output_written", output=str(output))
     else:
         click.echo(yaml.dump(result, default_flow_style=False))
-    
+
     logger.info("processing_complete")
 
 

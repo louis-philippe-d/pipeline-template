@@ -33,7 +33,7 @@ Create a Copier template that scaffolds production-grade Python pipeline project
 2. `copier copy --defaults . /tmp/test-output` generates a valid project
 3. Generated project has `pyproject.toml` with correct metadata
 
-## Task 2: Add development tooling to template
+## [x] Task 2: Add development tooling to template
 
 ### Dependencies
 - Depends on: Task 1
