@@ -1,31 +1,31 @@
 # Task Review
 
 Plan: docs/2026-07-25-PLAN-copier-template.md
-Task: 1
-Base-commit: d67be0a
-Reviewed-through: 0374a90
+Task: 2
+Base-commit: 0374a90
+Reviewed-through: 892aab5
 Review-round: 1
 Verdict: PASS
 
 ## Acceptance criteria
 
-- Criterion: `command -v copier` exits 0
+- Criterion: Generated project runs `make test` successfully
 - Result: PASS
-- Command: `command -v copier`
+- Command: `make test`
 - Exit status: 0
-- Evidence: `/Users/louis-philippe/.local/bin/copier`
+- Evidence: 4 passed, 0 failed
 
-- Criterion: `copier copy --defaults . /tmp/test-output` generates a valid project
+- Criterion: Generated project runs `make lint` successfully
 - Result: PASS
-- Command: `copier copy --defaults --data project_name="Test Pipeline" --data package_name="test_pipeline" --data description="A test pipeline" --data author_name="Test Author" --data author_email="test@example.com" --data python_version="3.12" --data license="MIT" template /tmp/test-pipeline`
+- Command: `make lint`
 - Exit status: 0
-- Evidence: Generated 11 files including pyproject.toml, Makefile, tests, src/
+- Evidence: All ruff checks passed, all files formatted
 
-- Criterion: Generated project has `pyproject.toml` with correct metadata
+- Criterion: Generated project runs `make typecheck` successfully
 - Result: PASS
-- Command: `cat /tmp/test-pipeline/pyproject.toml`
+- Command: `make typecheck`
 - Exit status: 0
-- Evidence: Contains correct name, description, author, python_version, license, dependencies
+- Evidence: mypy found no issues
 
 ## Findings
 
@@ -34,10 +34,11 @@ No blocking findings.
 ## Comment quality
 
 Result: PASS
-Evidence: Code is self-documenting; CLI has docstrings; Makefile has comments.
+Evidence: Code is clean; type annotations added; structlog usage correct.
 
 ## Notes
 
-- Template generates valid project structure
-- All Jinja variables substitute correctly
-- Test suite not yet run (Task 2 adds dev tooling)
+- Fixed structlog.configure() parameter error
+- Fixed SystemExit handling in tests
+- Added types-PyYAML for mypy
+- All template files pass lint and typecheck
