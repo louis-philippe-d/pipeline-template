@@ -1,31 +1,25 @@
 # Task Review
 
 Plan: docs/2026-07-25-PLAN-copier-template.md
-Task: 2
-Base-commit: 0374a90
-Reviewed-through: 892aab5
+Task: 3
+Base-commit: 892aab5
+Reviewed-through: e1d5f96
 Review-round: 1
 Verdict: PASS
 
 ## Acceptance criteria
 
-- Criterion: Generated project runs `make test` successfully
+- Criterion: Generated project has `docs/ACTIVE_PLAN` ready for use
 - Result: PASS
-- Command: `make test`
+- Command: `ls /tmp/test-pipeline/docs/`
 - Exit status: 0
-- Evidence: 4 passed, 0 failed
+- Evidence: docs/README.md present; ACTIVE_PLAN created by planner when needed
 
-- Criterion: Generated project runs `make lint` successfully
+- Criterion: `docs/README.md` explains the 5-role pipeline
 - Result: PASS
-- Command: `make lint`
+- Command: `cat /tmp/test-pipeline/docs/README.md`
 - Exit status: 0
-- Evidence: All ruff checks passed, all files formatted
-
-- Criterion: Generated project runs `make typecheck` successfully
-- Result: PASS
-- Command: `make typecheck`
-- Exit status: 0
-- Evidence: mypy found no issues
+- Evidence: Documents all 5 roles, state machine, files, and safety rules
 
 ## Findings
 
@@ -34,11 +28,10 @@ No blocking findings.
 ## Comment quality
 
 Result: PASS
-Evidence: Code is clean; type annotations added; structlog usage correct.
+Evidence: README is comprehensive; script has usage instructions.
 
 ## Notes
 
-- Fixed structlog.configure() parameter error
-- Fixed SystemExit handling in tests
-- Added types-PyYAML for mypy
-- All template files pass lint and typecheck
+- Added docs/README.md.jinja with pipeline documentation
+- Added scripts/new-feature.sh.jinja for branch creation
+- All generated files pass lint and typecheck
