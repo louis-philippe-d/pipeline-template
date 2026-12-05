@@ -129,7 +129,7 @@ directory):
 
 - `bash -n` → exit 0 (syntax OK)
 - no arguments → usage message, exit 1
-- `Bad_Name` → "Error: Feature name must be lowercase kebab-case (a-z, 0, hyphens only)",
+- `Bad_Name` → "Error: Feature name must be lowercase kebab-case (a-z, 0-9, hyphens only)",
   exit 1
 - `add-user-auth` in a clean empty git repository → "Created branch: pipeline/add-user-auth",
   exit 0; `git branch --show-current` → `pipeline/add-user-auth`
