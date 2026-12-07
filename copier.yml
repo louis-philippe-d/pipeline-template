@@ -16,6 +16,8 @@ package_name:
   help: "What is the Python package name? (lowercase, underscores, e.g., 'my_pipeline')"
   default: "my_pipeline"
 
+# NOTE: defaults below hardcode one author — override author_name/author_email
+# (copier copy --data or interactive answers) when generating for anyone else.
 author_name:
   type: str
   help: "Your name"

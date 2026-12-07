@@ -38,6 +38,9 @@ packages = ["src/{{ package_name }}"]
 minversion = "7.0"
 testpaths = ["tests"]
 addopts = "-ra --strict-markers --cov=src/{{ package_name }} --cov-report=term-missing"
+markers = [
+    "integration: end-to-end tests that need the built package (make test-integration)",
+]
 
 [tool.ruff]
 line-length = 100
