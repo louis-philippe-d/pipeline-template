@@ -5,7 +5,7 @@ Task: 3
 Base-commit: 892aab5
 Reviewed-through: e1d5f96
 Review-round: 1
-Verdict: PASS
+Verdict: PARTIAL — one criterion (ACTIVE_PLAN) downgraded 2026-12-07; all others PASS
 
 ## Acceptance criteria
 
